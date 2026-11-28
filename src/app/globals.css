@@ -3,46 +3,48 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fbf2e4;
-  --foreground: #1e1712;
-  --card: #fffcf6;
-  --card-foreground: #1e1712;
-  --popover: #fffcf6;
-  --popover-foreground: #1e1712;
-  --primary: #f2a71b;
-  --primary-foreground: #1e1712;
-  --secondary: #1f3b2d;
-  --secondary-foreground: #fff8ef;
-  --muted: #f3e6d0;
-  --muted-foreground: #6b5e52;
-  --accent: #f3e6d0;
-  --accent-foreground: #1e1712;
-  --destructive: #c62822;
-  --border: #ebddc6;
-  --input: #ebddc6;
-  --ring: #f2a71b;
+  --background: #fff9f0;
+  --foreground: #1b1311;
+  --card: #fffdf8;
+  --card-foreground: #1b1311;
+  --popover: #fffdf8;
+  --popover-foreground: #1b1311;
+  --primary: #c2262e;
+  --primary-foreground: #ffffff;
+  --secondary: #e9b44c;
+  --secondary-foreground: #1b1311;
+  --muted: #f5e9d6;
+  --muted-foreground: #6f625a;
+  --accent: #f5e9d6;
+  --accent-foreground: #1b1311;
+  --destructive: #8f1d21;
+  --border: #efe1cc;
+  --input: #efe1cc;
+  --ring: #c2262e;
+  --ink: #1b1311;
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: #120e0b;
-  --foreground: #fff8ef;
-  --card: #231c16;
-  --card-foreground: #fff8ef;
-  --popover: #231c16;
-  --popover-foreground: #fff8ef;
-  --primary: #f2a71b;
-  --primary-foreground: #1e1712;
-  --secondary: #2c5a41;
-  --secondary-foreground: #fff8ef;
-  --muted: #2a2119;
-  --muted-foreground: #b9ac9c;
-  --accent: #2a2119;
-  --accent-foreground: #fff8ef;
-  --destructive: #ef4b40;
-  --border: #3b2f24;
-  --input: #3b2f24;
-  --ring: #f2a71b;
+  --background: #120d0c;
+  --foreground: #fff9f0;
+  --card: #1e1614;
+  --card-foreground: #fff9f0;
+  --popover: #1e1614;
+  --popover-foreground: #fff9f0;
+  --primary: #c2262e;
+  --primary-foreground: #ffffff;
+  --secondary: #e9b44c;
+  --secondary-foreground: #1b1311;
+  --muted: #2a201d;
+  --muted-foreground: #bbaea6;
+  --accent: #2a201d;
+  --accent-foreground: #fff9f0;
+  --destructive: #e5484f;
+  --border: #3a2b27;
+  --input: #3a2b27;
+  --ring: #e9b44c;
+  --ink: #0b0807;
 }
 
 @theme inline {
@@ -64,6 +66,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-ink: var(--ink);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
