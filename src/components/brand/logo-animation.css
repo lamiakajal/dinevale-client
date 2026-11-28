@@ -1,22 +1,11 @@
 .dv-logo .dv-lid {
   transform-origin: 46px 43px;
+  animation: dv-lid 4s ease-in-out infinite;
 }
 
 .dv-logo .dv-steam path {
   opacity: 0;
-}
-
-.dv-logo .dv-spark {
-  transform-origin: 45px 21px;
-  transform: scale(0);
-}
-
-/* plays once on load, and again on hover (a second keyframe name restarts it) */
-.dv-logo .dv-lid {
-  animation: dv-lid 3.2s ease-in-out 1;
-}
-.dv-logo .dv-steam path {
-  animation: dv-steam 3.2s ease-in-out 1;
+  animation: dv-steam 4s ease-in-out infinite;
 }
 .dv-logo .dv-steam path:nth-child(2) {
   animation-delay: 0.12s;
@@ -24,32 +13,20 @@
 .dv-logo .dv-steam path:nth-child(3) {
   animation-delay: 0.24s;
 }
+
 .dv-logo .dv-spark {
-  animation: dv-spark 3.2s ease-in-out 1;
+  transform-origin: 45px 21px;
+  transform: scale(0);
+  animation: dv-spark 4s ease-in-out infinite;
 }
 
-.dv-logo:hover .dv-lid {
-  animation-name: dv-lid-b;
-}
-.dv-logo:hover .dv-steam path {
-  animation-name: dv-steam-b;
-}
-.dv-logo:hover .dv-spark {
-  animation-name: dv-spark-b;
-}
-
-.dv-logo.dv-loop .dv-lid,
-.dv-logo.dv-loop .dv-steam path,
-.dv-logo.dv-loop .dv-spark {
-  animation-iteration-count: infinite;
+/* letters bounce one after another, then rest, so the name looks like a wave */
+.dv-wave-letter {
+  display: inline-block;
+  animation: dv-wave 2.4s ease-in-out infinite;
 }
 
 @keyframes dv-lid {
-  0%, 10% { transform: none; }
-  30%, 62% { transform: translate(8px, -10px) rotate(18deg); }
-  85%, 100% { transform: none; }
-}
-@keyframes dv-lid-b {
   0%, 10% { transform: none; }
   30%, 62% { transform: translate(8px, -10px) rotate(18deg); }
   85%, 100% { transform: none; }
@@ -60,27 +37,21 @@
   62% { opacity: 1; transform: translateY(-3px); }
   80%, 100% { opacity: 0; transform: translateY(-7px); }
 }
-@keyframes dv-steam-b {
-  0%, 22% { opacity: 0; transform: translateY(5px); }
-  40% { opacity: 1; }
-  62% { opacity: 1; transform: translateY(-3px); }
-  80%, 100% { opacity: 0; transform: translateY(-7px); }
-}
 @keyframes dv-spark {
   0%, 34% { transform: scale(0); }
   48% { transform: scale(1); }
   64%, 100% { transform: scale(0); }
 }
-@keyframes dv-spark-b {
-  0%, 34% { transform: scale(0); }
-  48% { transform: scale(1); }
-  64%, 100% { transform: scale(0); }
+@keyframes dv-wave {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dv-logo .dv-lid,
   .dv-logo .dv-steam path,
-  .dv-logo .dv-spark {
+  .dv-logo .dv-spark,
+  .dv-wave-letter {
     animation: none !important;
   }
 }
