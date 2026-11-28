@@ -2,18 +2,9 @@ import type { SVGProps } from "react";
 import { cn } from "@/lib/utils";
 import "./logo-animation.css";
 
-type LogoMarkProps = SVGProps<SVGSVGElement> & {
-  loop?: boolean;
-};
-
-export function LogoMark({ loop = false, className, ...props }: LogoMarkProps) {
+export function LogoMark({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      aria-hidden="true"
-      className={cn("dv-logo", loop && "dv-loop", className)}
-      {...props}
-    >
+    <svg viewBox="0 0 64 64" aria-hidden="true" className={cn("dv-logo", className)} {...props}>
       <circle cx="32" cy="32" r="30" fill="#C2262E" />
       <circle cx="32" cy="32" r="27" fill="none" stroke="#E9B44C" strokeWidth="1.2" />
       <g className="dv-steam" fill="none" stroke="#E9B44C" strokeWidth="1.7" strokeLinecap="round">
