@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf2e4;
+  --foreground: #1e1712;
+  --card: #fffcf6;
+  --card-foreground: #1e1712;
+  --popover: #fffcf6;
+  --popover-foreground: #1e1712;
+  --primary: #f2a71b;
+  --primary-foreground: #1e1712;
+  --secondary: #1f3b2d;
+  --secondary-foreground: #fff8ef;
+  --muted: #f3e6d0;
+  --muted-foreground: #6b5e52;
+  --accent: #f3e6d0;
+  --accent-foreground: #1e1712;
+  --destructive: #c62822;
+  --border: #ebddc6;
+  --input: #ebddc6;
+  --ring: #f2a71b;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #120e0b;
+  --foreground: #fff8ef;
+  --card: #231c16;
+  --card-foreground: #fff8ef;
+  --popover: #231c16;
+  --popover-foreground: #fff8ef;
+  --primary: #f2a71b;
+  --primary-foreground: #1e1712;
+  --secondary: #2c5a41;
+  --secondary-foreground: #fff8ef;
+  --muted: #2a2119;
+  --muted-foreground: #b9ac9c;
+  --accent: #2a2119;
+  --accent-foreground: #fff8ef;
+  --destructive: #ef4b40;
+  --border: #3b2f24;
+  --input: #3b2f24;
+  --ring: #f2a71b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
 }
