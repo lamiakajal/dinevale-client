@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { CopyrightYear } from "@/components/layout/copyright-year";
 import { FacebookIcon, GitHubIcon, XIcon } from "@/components/layout/social-icons";
 import { siteConfig } from "@/lib/site";
 
@@ -14,7 +15,7 @@ export function SiteFooter() {
     <footer className="border-t bg-card">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">
         <div className="space-y-4">
-          <Logo />
+          <Logo size="sm" />
           <p className="text-sm text-muted-foreground">{siteConfig.description}</p>
         </div>
 
@@ -58,7 +59,7 @@ export function SiteFooter() {
 
       <div className="border-t">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-sm text-muted-foreground sm:flex-row sm:justify-between sm:px-6 lg:px-8">
-          <p>&copy; {new Date().getFullYear()} DineVale. All rights reserved.</p>
+          <p>&copy; <CopyrightYear /> DineVale. All rights reserved.</p>
           <p>
             Built by{" "}
             <a href={siteConfig.author.url} target="_blank" rel="noreferrer" className="font-medium text-foreground hover:underline">
