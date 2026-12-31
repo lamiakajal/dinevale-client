@@ -44,7 +44,10 @@ export function RateOrder({ order }: { order: OrderDto }) {
   const open = targets.filter((target) => !done.has(`${target.type}:${target.id}`));
 
   function change(key: string, changes: Partial<{ rating: number; comment: string }>) {
-    setAnswers((current) => ({ ...current, [key]: { rating: 0, comment: "", ...current[key], ...changes } }));
+    setAnswers((current) => {
+      const previous = current[key] ?? { rating: 0, comment: "" };
+      return { ...current, [key]: { ...previous, ...changes } };
+    });
   }
 
   function send() {
