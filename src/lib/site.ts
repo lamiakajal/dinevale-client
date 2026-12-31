@@ -1,6 +1,8 @@
 export const siteConfig = {
   name: "DineVale",
   description: "Order delivery or pickup, or book a table, from local restaurants.",
+  // the live address, set NEXT_PUBLIC_SITE_URL when the site is deployed
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   email: "lamiakajal@gmail.com",
   author: { name: "Lamia Kajal", url: "https://lamiakajal.com" },
   social: {

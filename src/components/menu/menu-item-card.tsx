@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { FavoriteButton } from "@/components/favorites/favorite-button";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
 import type { MenuItemSummary } from "@/types/home";
@@ -14,10 +15,12 @@ export function MenuItemCard({ item }: { item: MenuItemSummary }) {
           src={item.image}
           alt={item.name}
           fill
+          unoptimized={item.image.startsWith("http")}
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover"
         />
         {item.badge && <Badge className="absolute left-3 top-3">{item.badge}</Badge>}
+        <FavoriteButton type="item" id={item.id} name={item.name} className="absolute right-3 top-3" />
       </div>
       <div className="flex flex-1 flex-col gap-1 p-4">
         <h3 className="text-lg font-semibold">{item.name}</h3>
