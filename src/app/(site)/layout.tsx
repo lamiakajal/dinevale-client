@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
@@ -10,7 +11,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       >
         Skip to content
       </a>
-      <SiteHeader />
+      {/* the header reads the address, which is only known per request on dynamic routes */}
+      <Suspense fallback={<div className="h-16 border-b" />}>
+        <SiteHeader />
+      </Suspense>
       <main id="main-content" className="flex-1">
         {children}
       </main>
