@@ -64,7 +64,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/10" />
+          <div className="absolute inset-0 bg-black/65" />
         </motion.div>
       </AnimatePresence>
 
