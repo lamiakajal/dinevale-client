@@ -18,7 +18,7 @@ export function PromoBanners({ banners }: { banners: Banner[] }) {
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/10" />
+              <div className="absolute inset-0 bg-black/60" />
               <div className="relative z-10 max-w-sm p-8">
                 <h3 className="mb-2 text-3xl font-bold">{banner.title}</h3>
                 <p className="mb-5 text-white/85">{banner.text}</p>

@@ -12,7 +12,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           sizes="50vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20" />
+        <div className="absolute inset-0 bg-black/55" />
         <div className="absolute bottom-10 left-10 right-10 text-white">
           <p className="font-display text-3xl font-bold leading-tight">Great food, at your door or your table.</p>
           <p className="mt-2 text-white/80">Order delivery or pickup, or book a table, from local restaurants.</p>
