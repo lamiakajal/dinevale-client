@@ -1,9 +1,10 @@
 import { CategoryGrid } from "@/components/home/category-grid";
 import { getCategories } from "@/lib/api/catalog";
 import { categories as fallback } from "@/lib/mock/home";
+import type { CatalogEntry } from "@/types/api";
 
 export async function CategoriesSection() {
-  const entries = await getCategories().catch(() => []);
+  const entries: CatalogEntry[] = await getCategories().catch(() => []);
   const withPhotos = entries
     .filter((entry): entry is typeof entry & { image: string } => Boolean(entry.image))
     .slice(0, 12);
