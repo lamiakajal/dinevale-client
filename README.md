@@ -1,23 +1,62 @@
-# DineVale Client
+<div align="center">
 
-![DineVale](docs/banner.png)
+<img src="docs/banner.png" alt="DineVale" width="100%" />
 
-**Order delivery, order pickup, or reserve a table, all from one platform of local restaurants.**
+# DineVale
 
-![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-19-20232a?logo=react&logoColor=61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47a248?logo=mongodb&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-Subscriptions-635bff?logo=stripe&logoColor=white)
+**Order in, pick up, or book a table.** One platform for local restaurants.
 
-DineVale is a multi-restaurant food platform. Customers browse dishes from restaurants of many cuisines, then order for delivery or pickup, or book a table and dine in. Restaurant owners run their menu, orders, tables and bookings from a dashboard, and admins moderate dishes, accounts and payments.
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232a?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-C2262E)
 
-This repository is the Next.js web app. The REST API lives in the [server repository](https://github.com/lamiakajal/dinevale-server).
+[Live site](https://dinevale-lamiakajal.vercel.app) ·
+[Server API](https://dinevale-server-lamiakajal.vercel.app/api/health) ·
+[Server repository](https://github.com/lamiakajal/dinevale-server) ·
+[Report a bug](https://github.com/lamiakajal/dinevale-client/issues/new)
 
-| | |
+</div>
+
+## At a glance
+
+| Item | Details |
 | --- | --- |
-| Live website | https://dinevale-lamiakajal.vercel.app |
-| Live server (API) | https://dinevale-server-lamiakajal.vercel.app |
+| Project | **DineVale**, a multi-restaurant food platform |
+| Purpose | Food delivery, pickup and table reservations from many restaurants |
+| Roles | Customer, restaurant owner (vendor), admin |
+| Live site | https://dinevale-lamiakajal.vercel.app |
+| Server API | https://dinevale-server-lamiakajal.vercel.app |
 | Client repository | https://github.com/lamiakajal/dinevale-client |
 | Server repository | https://github.com/lamiakajal/dinevale-server |
 
-## Features
+## Demo data
+
+The server has a seed script that adds six demo restaurants and 36 dishes. Demo owner accounts have no password, so sign up to try the customer and owner journeys. The admin account is created with `npm run seed:admin` in the client repository.
+
+Stripe runs in test mode. Test card: `4242 4242 4242 4242`, any future date, any CVC.
+
+## Screenshots
+
+Real captures from the running app are added after the first deployment. The shot list and file names are in [`docs/media/README.md`](docs/media/README.md).
+
+## Highlights
+
+| Area | Detail |
+| --- | --- |
+| Roles | 3, checked by the API on every request |
+| Pricing | Orders and totals are worked out on the server |
+| Bookings | A unique database index prevents double booking |
+| Payments | Premium starts only from a signed Stripe webhook |
+| Tests | 28 in this repository, 44 in the server |
+
+## Overview
+
+Customers browse dishes from many cuisines, then order for delivery or pickup, or book a table. Restaurant owners run their menu, orders, tables and bookings from a dashboard. Admins moderate dishes, accounts and payments. This repository is the web app; the API lives in [dinevale-server](https://github.com/lamiakajal/dinevale-server).
+
+## Key features
 
 **Customers**
 - Browse and search the menu, filter by category, cuisine, dietary tag, location, price and rating, sort, and page through results. Every filter lives in the address bar, so a search can be shared.
@@ -43,6 +82,15 @@ This repository is the Next.js web app. The REST API lives in the [server reposi
 - Light and dark mode, responsive layouts, loading skeletons, empty and error states, a skip link and keyboard friendly controls.
 - Premium turns on only after Stripe's signed webhook confirms the payment, never from the success page.
 
+## Pages
+
+| Area | Pages |
+| --- | --- |
+| Public | Home, menu, dish, restaurant, sign in, sign up |
+| Customer | Cart, checkout, orders, bookings, favourites, profile, overview |
+| Owner | Restaurant, dishes, orders, tables, booking rules, reservations, reviews, subscription, charts |
+| Admin | Dish review, users, categories, cuisines, audit log, transactions, charts |
+
 ## Tech stack
 
 - Next.js 16 (App Router), React 19 and TypeScript
@@ -53,6 +101,21 @@ This repository is the Next.js web app. The REST API lives in the [server reposi
 - Recharts for charts, Sonner for toasts, Lucide for icons
 - Vitest for tests, GitHub Actions for CI
 
+## Architecture
+
+```mermaid
+flowchart LR
+  B[Browser] --> W[Next.js web app]
+  W --> A[Better Auth]
+  A --> DB[(MongoDB Atlas)]
+  B -- signed JWT --> API[Express API]
+  API -- public keys --> A
+  API --> DB
+  API --> S[Stripe]
+  S -- signed webhook --> API
+  API --> M[SMTP email]
+```
+
 ## How it works
 
 1. A person signs up as a customer or a restaurant owner. Admin accounts are only created by the seed script.
@@ -61,24 +124,57 @@ This repository is the Next.js web app. The REST API lives in the [server reposi
 4. Prices, totals and booking availability are always worked out on the server. The browser only sends choices.
 5. Pages that anyone can read (menu, restaurants, reviews) are rendered on the server with their own titles and share previews.
 
-## Environment variables
+## Order lifecycle
 
-Create `.env.local` from `.env.example`. Never commit the real file.
+```mermaid
+stateDiagram-v2
+  [*] --> pending
+  pending --> accepted
+  pending --> rejected
+  pending --> cancelled: by the customer
+  accepted --> preparing
+  preparing --> out_for_delivery: delivery
+  preparing --> delivered: pickup
+  out_for_delivery --> delivered
+  delivered --> [*]
+```
 
-| Name | Purpose |
+Table bookings move through `pending`, `confirmed`, `seated` and `completed`, and can end as `declined`, `cancelled` or `no_show`.
+
+## Data model
+
+```mermaid
+erDiagram
+  USER ||--o| RESTAURANT : owns
+  RESTAURANT ||--o{ MENU_ITEM : serves
+  RESTAURANT ||--o{ TABLE : has
+  RESTAURANT ||--o| BOOKING_SETTINGS : uses
+  USER ||--o{ ORDER : places
+  RESTAURANT ||--o{ ORDER : receives
+  USER ||--o{ RESERVATION : makes
+  TABLE ||--o{ TABLE_LOCK : holds
+  ORDER ||--o{ REVIEW : allows
+  USER ||--o{ FAVORITE : saves
+  USER ||--o{ NOTIFICATION : gets
+  USER ||--o{ TRANSACTION : pays
+```
+
+## Design system
+
+Flat, solid colours with full light and dark mode.
+
+| Token | Value |
 | --- | --- |
-| `MONGODB_URI` | MongoDB connection string used by Better Auth, with the database name at the end |
-| `BETTER_AUTH_SECRET` | Long random secret, use the same value everywhere the app runs against one database |
-| `BETTER_AUTH_URL` | Public address of this app |
-| `NEXT_PUBLIC_API_URL` | Address of the server API |
-| `NEXT_PUBLIC_SITE_URL` | Public address of this app, used for the sitemap and share previews |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign in |
-| `IMGBB_API_KEY` | Image uploads for dishes, restaurants and profiles |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | The admin account created by the seed script |
+| Crimson (primary) | `#C2262E` |
+| Ivory (light background) | `#FFF9F0` |
+| Gold (accent) | `#E9B44C` |
+| Ink (text) | `#1B1311` |
+| Headings | Fraunces |
+| Body | Inter |
 
-`NEXT_PUBLIC_` values are baked in at build time, so redeploy after changing them.
+Animations respect `prefers-reduced-motion`, and every page has a skip link and visible focus states.
 
-## Getting started
+## Local setup
 
 Requirements: Node.js 22 and a MongoDB database (Atlas or local).
 
@@ -98,6 +194,23 @@ With the dev server running, create the admin account:
 npm run seed:admin
 ```
 
+## Environment variables
+
+Create `.env.local` from `.env.example`. Never commit the real file.
+
+| Name | Purpose |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string used by Better Auth, with the database name at the end |
+| `BETTER_AUTH_SECRET` | Long random secret, use the same value everywhere the app runs against one database |
+| `BETTER_AUTH_URL` | Public address of this app |
+| `NEXT_PUBLIC_API_URL` | Address of the server API |
+| `NEXT_PUBLIC_SITE_URL` | Public address of this app, used for the sitemap and share previews |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign in |
+| `IMGBB_API_KEY` | Image uploads for dishes, restaurants and profiles |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | The admin account created by the seed script |
+
+`NEXT_PUBLIC_` values are baked in at build time, so redeploy after changing them.
+
 ## Scripts
 
 | Command | What it does |
@@ -106,10 +219,10 @@ npm run seed:admin
 | `npm run build` | Create a production build |
 | `npm run start` | Run the production build |
 | `npm test` | Run the tests |
-| `npm run seed:admin` | Create the admin account |
-| `npx tsc --noEmit` | Type check |
+| `npm run seed:admin` | Create the admin account (reads `.env.local`) |
+| `npm run typecheck` | Type check |
 
-## Tests
+## Testing
 
 `npm test` covers the rules that are easy to get wrong: the cart (one restaurant at a time, merged lines, quantity limits), the checkout checks, how filters are kept in the address bar, the order and booking buttons against the steps the server allows, and the money and date helpers. GitHub Actions runs the type check and the tests on every pull request.
 
@@ -130,6 +243,16 @@ scripts/          seed script for the admin
 docs/             banner and deployment guide
 ```
 
+## NPM packages
+
+**Dependencies:** `@hookform/resolvers`, `@radix-ui/react-slot`, `@tanstack/react-query`, `better-auth`, `class-variance-authority`, `clsx`, `lucide-react`, `mongodb`, `motion`, `next`, `next-themes`, `react`, `react-dom`, `react-hook-form`, `recharts`, `sonner`, `tailwind-merge`, `zod`
+
+**Development:** `@tailwindcss/turbopack`, `@types/node`, `@types/react`, `@types/react-dom`, `eslint`, `eslint-config-next`, `tailwindcss`, `tsx`, `typescript`, `vitest`
+
+## Contributing and license
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md). Released under the [MIT License](LICENSE).
+
 ## Author
 
-Built by [Lamia Kajal](https://github.com/lamiakajal).
+**Lamia Kajal** · [GitHub](https://github.com/lamiakajal) · [LinkedIn](https://www.linkedin.com/in/lamiakajal)
