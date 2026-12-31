@@ -1,32 +1,38 @@
+import { Suspense } from "react";
 import { BookTableSection } from "@/components/home/book-table-section";
-import { CategoryGrid } from "@/components/home/category-grid";
-import { FeaturedItems } from "@/components/home/featured-items";
+import { CategoriesSection } from "@/components/home/categories-section";
+import { FeaturedSection } from "@/components/home/featured-section";
 import { HeroCarousel } from "@/components/home/hero-carousel";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { KitchensGallery } from "@/components/home/kitchens-gallery";
 import { PartnerCta } from "@/components/home/partner-cta";
 import { PromoBanners } from "@/components/home/promo-banners";
-import { Testimonials } from "@/components/home/testimonials";
-import { TopRestaurants } from "@/components/home/top-restaurants";
+import { TopRestaurantsSection } from "@/components/home/top-restaurants-section";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { WhyDineVale } from "@/components/home/why-dinevale";
-import { categories, featuredItems, heroSlides } from "@/lib/mock/home";
-import { howItWorks, kitchenGallery, promoBanners, testimonials, topRestaurants, whyFeatures } from "@/lib/mock/home-sections";
+import { SectionSkeleton } from "@/components/shared/section-skeleton";
+import { heroSlides } from "@/lib/mock/home";
+import { howItWorks, kitchenGallery, promoBanners, whyFeatures } from "@/lib/mock/home-sections";
 
 export default function HomePage() {
   return (
     <>
       <HeroCarousel slides={heroSlides} />
       <TrustStrip />
-      <CategoryGrid categories={categories} />
-      <FeaturedItems items={featuredItems} />
+      <Suspense fallback={<SectionSkeleton />}>
+        <CategoriesSection />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton height="h-96" />}>
+        <FeaturedSection />
+      </Suspense>
       <PromoBanners banners={promoBanners} />
-      <TopRestaurants restaurants={topRestaurants} />
+      <Suspense fallback={<SectionSkeleton height="h-96" />}>
+        <TopRestaurantsSection />
+      </Suspense>
       <HowItWorks steps={howItWorks} />
       <BookTableSection />
       <WhyDineVale features={whyFeatures} />
       <KitchensGallery images={kitchenGallery} />
-      <Testimonials items={testimonials} />
       <PartnerCta />
     </>
   );

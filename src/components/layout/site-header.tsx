@@ -3,8 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { AuthMenu } from "@/components/auth/auth-menu";
 import { Logo } from "@/components/brand/logo";
+import { CartButton } from "@/components/cart/cart-button";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
@@ -18,10 +21,10 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-8">
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
           {siteConfig.navLinks.map((link) => (
             <Link
               key={link.href}
@@ -36,16 +39,11 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
           <ThemeToggle />
-          <Button asChild variant="ghost" size="icon" aria-label="Cart">
-            <Link href="/cart">
-              <ShoppingBag />
-            </Link>
-          </Button>
-          <Button asChild className="hidden sm:inline-flex">
-            <Link href="/sign-in">Sign in</Link>
-          </Button>
+          <NotificationBell />
+          <CartButton />
+          <AuthMenu />
           <Button
             variant="ghost"
             size="icon"
@@ -75,11 +73,6 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-            <Button asChild className="mt-2 sm:hidden">
-              <Link href="/sign-in" onClick={() => setOpen(false)}>
-                Sign in
-              </Link>
-            </Button>
           </div>
         </nav>
       )}

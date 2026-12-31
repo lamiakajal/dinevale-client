@@ -20,10 +20,10 @@
   animation: dv-spark 4s ease-in-out infinite;
 }
 
-/* letters bounce one after another, then rest, so the name looks like a wave */
+/* same 4s cycle as the emblem: the letters ripple while the lid is lifted */
 .dv-wave-letter {
   display: inline-block;
-  animation: dv-wave 2.4s ease-in-out infinite;
+  animation: dv-wave 4s ease-in-out infinite;
 }
 
 @keyframes dv-lid {
@@ -43,8 +43,8 @@
   64%, 100% { transform: scale(0); }
 }
 @keyframes dv-wave {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-5px); }
+  0%, 24%, 52%, 100% { transform: translateY(0); }
+  36% { transform: translateY(-5px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

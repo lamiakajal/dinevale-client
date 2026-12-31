@@ -36,8 +36,8 @@ export function BookTableSection() {
           <p className="mb-2 text-xs font-semibold tracking-[0.14em] text-secondary">DINE-IN</p>
           <h2 className="mb-3 text-3xl font-bold md:text-4xl">Reserve your table in seconds</h2>
           <p className="mb-6 text-white/80">
-            Choose a date and your party size, then pick a restaurant and a time. You can pre-order
-            your food and cancel for free before the cut-off.
+            Choose a date and your party size, then pick a restaurant and a time. You can cancel
+            online until the restaurant's cut-off.
           </p>
           <form onSubmit={handleSubmit} className="grid gap-4 rounded-2xl bg-card p-5 text-card-foreground">
             <label className="grid gap-1 text-sm font-medium">
