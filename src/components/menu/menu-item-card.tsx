@@ -9,7 +9,7 @@ import type { MenuItemSummary } from "@/types/home";
 
 export function MenuItemCard({ item }: { item: MenuItemSummary }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-shadow hover:shadow-md">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary">
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={item.image}
@@ -34,7 +34,7 @@ export function MenuItemCard({ item }: { item: MenuItemSummary }) {
         <div className="mt-auto flex items-center justify-between pt-3">
           <span className="font-display text-lg font-bold">{formatPrice(item.price)}</span>
           <Button asChild size="sm">
-            <Link href={`/menu/${item.id}`}>View details</Link>
+            <Link href={`/menu/${item.id}`}>Order</Link>
           </Button>
         </div>
       </div>
