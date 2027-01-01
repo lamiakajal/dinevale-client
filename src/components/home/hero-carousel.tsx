@@ -34,7 +34,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Featured offers"
-      className="relative h-[560px] overflow-hidden bg-ink text-white md:h-[680px]"
+      className="relative overflow-hidden bg-ink pb-12 text-[#FFF9F0] md:h-[640px] md:pb-0"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -47,48 +47,38 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         setTouchStart(null);
       }}
     >
-      <AnimatePresence>
-        <motion.div
-          key={slide.image}
-          className="absolute inset-0"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.8 }}
-        >
-          <Image
-            src={slide.image}
-            alt={slide.alt}
-            fill
-            priority={index === 0}
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-black/65" />
-        </motion.div>
-      </AnimatePresence>
+      {/* on phones the photo sits above the panel, on wider screens behind it */}
+      <div className="relative h-56 sm:h-72 md:absolute md:inset-0 md:h-auto">
+        <AnimatePresence>
+          <motion.div
+            key={slide.image}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.8 }}
+          >
+            <Image src={slide.image} alt={slide.alt} fill priority={index === 0} sizes="100vw" className="object-cover object-[70%_center]" />
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
-      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-center p-4 sm:px-6 md:h-full md:px-20">
         <motion.div
           key={slide.title}
-          className="max-w-xl"
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          className="rounded-2xl border border-white/10 bg-[#120D0C]/85 p-6 backdrop-blur md:max-w-lg md:p-9"
+          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
+          transition={{ duration: 0.5 }}
         >
-          <p className="mb-3 text-sm font-semibold tracking-[0.12em] text-secondary">{slide.eyebrow}</p>
-          <h1 className="mb-4 text-4xl font-bold leading-tight md:text-6xl">{slide.title}</h1>
-          <p className="mb-7 text-lg text-white/85">{slide.text}</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-secondary">Delivery • Pickup • Table booking</p>
+          <h1 className="mb-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{slide.title}</h1>
+          <p className="mb-6 text-base text-[#FFF9F0]/85 sm:text-lg">{slide.text}</p>
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <Link href={slide.primary.href}>{slide.primary.label}</Link>
             </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-white text-white hover:bg-white/10"
-            >
+            <Button asChild size="lg" variant="outline" className="border-secondary bg-transparent text-secondary hover:bg-secondary hover:text-[#1B1311]">
               <Link href={slide.secondary.href}>{slide.secondary.label}</Link>
             </Button>
           </div>
