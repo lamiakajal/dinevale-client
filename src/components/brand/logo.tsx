@@ -26,7 +26,7 @@ export function Logo({ className, tagline = true, size = "lg" }: LogoProps) {
           {letters.map((letter, i) => (
             <span
               key={i}
-              className={cn("dv-wave-letter", i < 4 ? "text-[#C2262E] dark:text-[#E5484F]" : "text-[#EE7A12]")}
+              className={cn("dv-wave-letter", i < 4 ? "text-primary" : "text-secondary")}
               style={{ animationDelay: `${i * 0.08}s` }}
             >
               {letter}

@@ -14,8 +14,8 @@ export function HowItWorks({ steps }: { steps: Step[] }) {
         {steps.map((step, i) => (
           <li key={step.title}>
             <Reveal delay={i * 0.06} className="h-full">
-              <div className="h-full rounded-2xl border bg-card p-6 shadow-sm">
-                <span className="mb-4 flex size-10 items-center justify-center rounded-full bg-primary font-display text-lg font-bold text-primary-foreground">
+              <div className="h-full border-t border-primary pt-5">
+                <span className="mb-3 block font-display text-4xl italic text-secondary">
                   {i + 1}
                 </span>
                 <h3 className="mb-1 text-xl font-semibold">{step.title}</h3>

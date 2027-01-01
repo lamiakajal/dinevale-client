@@ -11,9 +11,9 @@ export const siteConfig = {
     github: "https://github.com/lamiakajal/dinevale-client",
   },
   navLinks: [
-    { label: "Menu", href: "/menu" },
-    { label: "Restaurants", href: "/restaurants" },
-    { label: "Book a table", href: "/book-a-table" },
+    { label: "Food Delivery", href: "/restaurants?mode=delivery" },
+    { label: "Pickup", href: "/restaurants?mode=pickup" },
+    { label: "Table Booking", href: "/book-a-table" },
   ],
   footerGroups: [
     {

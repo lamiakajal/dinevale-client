@@ -22,7 +22,7 @@ export function BookTableSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-      <div className="grid overflow-hidden rounded-3xl bg-ink text-white md:grid-cols-2">
+      <div className="grid overflow-hidden rounded-2xl border bg-muted md:grid-cols-2">
         <div className="relative min-h-[300px]">
           <Image
             src="/images/restaurants/resto-slice-co-interior.jpg"
@@ -35,7 +35,7 @@ export function BookTableSection() {
         <div className="p-8 md:p-12">
           <p className="mb-2 text-xs font-semibold tracking-[0.14em] text-secondary">DINE-IN</p>
           <h2 className="mb-3 text-3xl font-bold md:text-4xl">Reserve your table in seconds</h2>
-          <p className="mb-6 text-white/80">
+          <p className="mb-6 text-muted-foreground">
             Choose a date and your party size, then pick a restaurant and a time. You can cancel
             online until the restaurant's cut-off.
           </p>

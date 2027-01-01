@@ -169,18 +169,18 @@ erDiagram
 
 ## Design system
 
-Flat, solid colours with full light and dark mode.
+Lavender Plum and Espresso: flat colours, 1px borders, pill buttons, 16px cards, full light and dark mode.
 
-| Token | Value |
-| --- | --- |
-| Crimson (primary) | `#C2262E` |
-| Ivory (light background) | `#FFF9F0` |
-| Gold (accent) | `#E9B44C` |
-| Ink (text) | `#1B1311` |
-| Headings | Fraunces |
-| Body | Inter |
+| Token | Light | Dark |
+| --- | --- | --- |
+| Background | `#FAF5FA` | `#140A12` |
+| Surface | `#FFFFFF` | `#1E101B` |
+| Text | `#140A12` | `#EAE2EB` |
+| Primary | `#521B41` | `#EAE2EB` |
+| Accent | `#D97706` | `#F59E0B` |
+| Border | `#E5D6E3` | `#331B2F` |
 
-Animations respect `prefers-reduced-motion`, and every page has a skip link and visible focus states.
+Headings use Playfair Display and body text uses Inter. Animations respect `prefers-reduced-motion`.
 
 ## Local setup
 
