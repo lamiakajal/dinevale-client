@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 const letters = "DineVale".split("");
 
 const sizes = {
-  lg: { mark: "size-11", name: "text-[28px]", tagline: "text-[9px]" },
+  lg: { mark: "size-9 sm:size-11", name: "text-xl sm:text-[28px]", tagline: "text-[9px]" },
   sm: { mark: "size-9", name: "text-2xl", tagline: "text-[8px]" },
 };
 
@@ -35,7 +35,7 @@ export function Logo({ className, tagline = true, size = "lg" }: LogoProps) {
         </span>
         <span className="sr-only">DineVale</span>
         {tagline && (
-          <span className={cn("mt-1 font-semibold tracking-[0.24em] text-foreground", s.tagline)}>
+          <span className={cn("mt-1 hidden font-semibold tracking-[0.24em] text-foreground sm:block", s.tagline)}>
             ORDER · DINE · ENJOY
           </span>
         )}
