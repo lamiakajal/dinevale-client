@@ -1,54 +1,6 @@
-import type { Category, HeroSlide, MenuItemSummary } from "@/types/home";
+import type { Category, MenuItemSummary } from "@/types/home";
 
 // placeholder data until the menu API is wired up
-
-export const heroSlides: HeroSlide[] = [
-  {
-    eyebrow: "DELIVERY",
-    title: "Hot, fresh food at your door",
-    text: "Burgers, pizza, fried chicken and more from restaurants near you, in one cart.",
-    primary: { label: "Order now", href: "/menu" },
-    secondary: { label: "Book a table", href: "/book-a-table" },
-    image: "/images/hero/hero-01.jpg",
-    alt: "A double cheeseburger with fries on a dark plate",
-  },
-  {
-    eyebrow: "DINE-IN",
-    title: "Book a table at your favorite spot",
-    text: "Pick a date, a time and your party size, and your table is waiting.",
-    primary: { label: "Browse restaurants", href: "/restaurants" },
-    secondary: { label: "Book a table", href: "/book-a-table" },
-    image: "/images/hero/hero-02.jpg",
-    alt: "A brick dining room with set tables and a wood-fired oven",
-  },
-  {
-    eyebrow: "PIZZA",
-    title: "Wood-fired, stretched and served hot",
-    text: "Order a pie for delivery or pickup from the best local pizzerias.",
-    primary: { label: "Order pizza", href: "/menu?category=pizza" },
-    secondary: { label: "Book a table", href: "/book-a-table" },
-    image: "/images/hero/hero-03.jpg",
-    alt: "A pepperoni pizza with basil on a wooden board",
-  },
-  {
-    eyebrow: "FRIED CHICKEN",
-    title: "Crispy, golden and made to share",
-    text: "Buckets, wings and tenders from the neighborhood favorites.",
-    primary: { label: "Order now", href: "/menu?category=fried-chicken" },
-    secondary: { label: "Book a table", href: "/book-a-table" },
-    image: "/images/hero/hero-04.jpg",
-    alt: "A paper bucket of fried chicken with dipping sauces",
-  },
-  {
-    eyebrow: "DESSERTS",
-    title: "Save room for something sweet",
-    text: "Brownies, cheesecake and shakes, delivered or enjoyed at the restaurant.",
-    primary: { label: "Order dessert", href: "/menu?category=desserts" },
-    secondary: { label: "Book a table", href: "/book-a-table" },
-    image: "/images/hero/hero-05.jpg",
-    alt: "A chocolate brownie topped with vanilla ice cream",
-  },
-];
 
 export const categories: Category[] = [
   { slug: "burgers", name: "Burgers", image: "/images/categories/cat-burgers.jpg" },
