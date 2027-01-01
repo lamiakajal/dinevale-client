@@ -7,6 +7,7 @@ import { MessageCircle, Send, X } from "lucide-react";
 import { ResultCard } from "@/components/assistant/result-card";
 import { Button } from "@/components/ui/button";
 import { askAssistant } from "@/lib/api/assistant";
+import { OPEN_ASSISTANT } from "@/lib/assistant-events";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { AssistantAnswer, ChatTurn } from "@/types/assistant";
@@ -48,6 +49,16 @@ export function AssistantWidget() {
     setDraft("");
     ask.mutate(history(next));
   }
+
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      setOpen(true);
+      const question = (event as CustomEvent<string | undefined>).detail;
+      if (question) send(question);
+    };
+    window.addEventListener(OPEN_ASSISTANT, onOpen);
+    return () => window.removeEventListener(OPEN_ASSISTANT, onOpen);
+  });
 
   const close = () => setOpen(false);
   const last = messages.at(-1);
