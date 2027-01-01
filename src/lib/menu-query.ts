@@ -1,6 +1,7 @@
 export const MENU_SORTS = [
   { value: "newest", label: "Newest" },
   { value: "featured", label: "Featured" },
+  { value: "popular", label: "Most popular" },
   { value: "rating", label: "Top rated" },
   { value: "price_asc", label: "Price: low to high" },
   { value: "price_desc", label: "Price: high to low" },
