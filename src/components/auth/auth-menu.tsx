@@ -14,7 +14,7 @@ export function AuthMenu() {
 
   if (!session) {
     return (
-      <div className="flex items-center gap-2">
+      <div className="hidden items-center gap-2 sm:flex">
         <Button asChild variant="ghost" className="hidden sm:inline-flex">
           <Link href="/sign-up">Sign up</Link>
         </Button>
