@@ -5,10 +5,8 @@ import type { CatalogEntry } from "@/types/api";
 
 export async function CategoriesSection() {
   const entries: CatalogEntry[] = await getCategories().catch(() => []);
-  const withPhotos = entries
-    .filter((entry): entry is typeof entry & { image: string } => Boolean(entry.image))
-    .slice(0, 12);
+  const live = entries.slice(0, 10).map((entry) => ({ slug: entry.slug, name: entry.name, image: entry.image ?? "" }));
 
   // the home page must still render if the API is down
-  return <CategoryGrid categories={withPhotos.length > 0 ? withPhotos : fallback} />;
+  return <CategoryGrid categories={live.length > 0 ? live : fallback} />;
 }
