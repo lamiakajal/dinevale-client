@@ -82,6 +82,10 @@ Customers browse dishes from many cuisines, then order for delivery or pickup, o
 - Light and dark mode, responsive layouts, loading skeletons, empty and error states, a skip link and keyboard friendly controls.
 - Premium turns on only after Stripe's signed webhook confirms the payment, never from the success page.
 
+## Chat assistant
+
+A button in the corner of every page opens the DineVale assistant. It suggests dishes and restaurants as cards with links, and explains ordering and booking. The browser only talks to the DineVale API, which holds the model key.
+
 ## Pages
 
 | Area | Pages |
