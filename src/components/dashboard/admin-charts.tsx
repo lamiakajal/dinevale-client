@@ -7,9 +7,11 @@ import { DailyChart } from "@/components/charts/daily-chart";
 import { RangePicker } from "@/components/charts/range-picker";
 import { RankingChart } from "@/components/charts/ranking-chart";
 import { StatusBars } from "@/components/charts/status-bars";
+import { BookingsCard, GroupSalesCard, MonthlyCard } from "@/components/charts/trend-cards";
 import { ErrorState } from "@/components/shared/error-state";
 import { getAdminAnalytics } from "@/lib/api/analytics";
 import { formatPrice } from "@/lib/format";
+import { ORDER_STATUS_LABELS } from "@/lib/order-labels";
 import type { AnalyticsRange } from "@/types/analytics";
 
 export function AdminCharts() {
@@ -56,6 +58,13 @@ export function AdminCharts() {
         <ChartCard title="Accounts by type">
           <StatusBars counts={data.roles} labels={{ customer: "Customers", vendor: "Restaurant owners", admin: "Admins" }} />
         </ChartCard>
+        <MonthlyCard data={data.monthly} />
+        <ChartCard title="Orders by status">
+          <StatusBars counts={data.orderStatus} labels={ORDER_STATUS_LABELS} />
+        </ChartCard>
+        <GroupSalesCard title="Top categories" data={data.topCategories} />
+        <GroupSalesCard title="Top cuisines" data={data.topCuisines} />
+        <BookingsCard data={data.bookings} />
       </div>
     </section>
   );
