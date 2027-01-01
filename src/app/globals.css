@@ -92,3 +92,15 @@
     font-family: var(--font-display);
   }
 }
+
+/* receipts print as black on white, even from dark mode */
+@media print {
+  :root,
+  .dark {
+    --background: #ffffff;
+    --foreground: #000000;
+    --card: #ffffff;
+    --muted-foreground: #444444;
+    --border: #cccccc;
+  }
+}
