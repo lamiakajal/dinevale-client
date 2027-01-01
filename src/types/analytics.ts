@@ -1,6 +1,12 @@
 export type AnalyticsRange = "7d" | "30d" | "90d";
 
-export type VendorAnalytics = {
+type Trends = {
+  monthly: { month: string; orders: number; revenue: number }[];
+  bookings: { date: string; bookings: number }[];
+  topCategories: { name: string; value: number }[];
+};
+
+export type VendorAnalytics = Trends & {
   range: AnalyticsRange;
   timeZone: string;
   summary: {
@@ -20,7 +26,9 @@ export type VendorAnalytics = {
   reservationStatus: Record<string, number>;
 };
 
-export type AdminAnalytics = {
+export type AdminAnalytics = Trends & {
+  orderStatus: Record<string, number>;
+  topCuisines: { name: string; value: number }[];
   range: AnalyticsRange;
   timeZone: string;
   summary: { newUsers: number; orders: number; sales: number; subscriptionRevenue: number };
