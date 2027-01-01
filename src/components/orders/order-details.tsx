@@ -130,6 +130,11 @@ export function OrderDetails({ id }: { id: string }) {
               {cancel.isPending ? "Cancelling..." : "Cancel order"}
             </Button>
           )}
+          {order.status === "delivered" && (
+            <Button asChild className="w-full">
+              <Link href={`/orders/${id}/receipt`}>View receipt</Link>
+            </Button>
+          )}
           <Button asChild variant="ghost" className="w-full">
             <Link href="/orders">All my orders</Link>
           </Button>
