@@ -86,6 +86,10 @@ Customers browse dishes from many cuisines, then order for delivery or pickup, o
 
 A button in the corner of every page opens the DineVale assistant. It suggests dishes and restaurants as cards with links, and explains ordering and booking. The browser only talks to the DineVale API, which holds the model key.
 
+## Receipts
+
+A delivered order has a printable receipt at `/orders/[id]/receipt`, marked as cash on delivery or pickup. The browser print dialog saves it as a PDF.
+
 ## Pages
 
 | Area | Pages |
