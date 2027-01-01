@@ -7,21 +7,13 @@ import { DailyChart } from "@/components/charts/daily-chart";
 import { RangePicker } from "@/components/charts/range-picker";
 import { RankingChart } from "@/components/charts/ranking-chart";
 import { StatusBars } from "@/components/charts/status-bars";
+import { BookingsCard, GroupSalesCard, MonthlyCard } from "@/components/charts/trend-cards";
 import { ErrorState } from "@/components/shared/error-state";
 import { ApiError } from "@/lib/api/client";
 import { getVendorAnalytics } from "@/lib/api/analytics";
 import { formatPrice } from "@/lib/format";
+import { ORDER_STATUS_LABELS } from "@/lib/order-labels";
 import type { AnalyticsRange } from "@/types/analytics";
-
-const ORDER_LABELS = {
-  pending: "New",
-  accepted: "Accepted",
-  preparing: "Preparing",
-  out_for_delivery: "On the way",
-  delivered: "Delivered",
-  rejected: "Rejected",
-  cancelled: "Cancelled",
-};
 
 export function VendorCharts() {
   const [range, setRange] = useState<AnalyticsRange>("30d");
@@ -73,8 +65,11 @@ export function VendorCharts() {
           )}
         </ChartCard>
         <ChartCard title="Orders by status">
-          <StatusBars counts={data.orderStatus} labels={ORDER_LABELS} />
+          <StatusBars counts={data.orderStatus} labels={ORDER_STATUS_LABELS} />
         </ChartCard>
+        <MonthlyCard data={data.monthly} />
+        <GroupSalesCard title="Top categories" data={data.topCategories} />
+        <BookingsCard data={data.bookings} />
       </div>
 
       <p className="text-sm text-muted-foreground">
