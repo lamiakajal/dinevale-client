@@ -14,6 +14,8 @@ Only real captures of the running app go here. Seed the demo data first, use a 1
 | `owner-dashboard.png` | Owner dashboard with charts |
 | `admin-dashboard.png` | Admin dashboard |
 | `mobile.png` | Home and menu at phone width |
+| `concierge.png` | The chat open with dish cards in an answer |
+| `receipt.png` | Receipt of a delivered order |
 
 After adding the files, show them in the main README:
 
