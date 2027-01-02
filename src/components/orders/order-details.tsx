@@ -7,6 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ErrorState } from "@/components/shared/error-state";
 import { OrderStatusBadge } from "@/components/orders/order-status-badge";
+import { isLive, OrderTracker } from "@/components/orders/order-tracker";
 import { OrderTimeline } from "@/components/orders/order-timeline";
 import { RateOrder } from "@/components/orders/rate-order";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,12 @@ const formatter = new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeStyl
 export function OrderDetails({ id }: { id: string }) {
   const placed = useSearchParams().get("placed") === "1";
   const queryClient = useQueryClient();
-  const query = useQuery({ queryKey: ["order", id], queryFn: () => getMyOrder(id) });
+  const query = useQuery({
+    queryKey: ["order", id],
+    queryFn: () => getMyOrder(id),
+    // keep asking while the order can still change
+    refetchInterval: (state) => (isLive(state.state.data?.order.status) ? 10_000 : false),
+  });
 
   const cancel = useMutation({
     mutationFn: () => cancelOrder(id),
@@ -59,6 +65,8 @@ export function OrderDetails({ id }: { id: string }) {
         </div>
         <OrderStatusBadge status={order.status} />
       </div>
+
+      <OrderTracker status={order.status} mode={order.mode} />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <section className="space-y-4 rounded-2xl border bg-card p-5">
