@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { FormField } from "@/components/auth/form-field";
@@ -35,9 +35,11 @@ export function BookingForm({ restaurant }: BookingFormProps) {
   const queryClient = useQueryClient();
   const { data: session, isPending } = useSession();
 
-  const [date, setDate] = useState("");
-  const [partySize, setPartySize] = useState(2);
-  const [time, setTime] = useState<string | null>(null);
+  // the assistant links here with the request already filled in
+  const prefill = useSearchParams();
+  const [date, setDate] = useState(() => prefill.get("date") ?? "");
+  const [partySize, setPartySize] = useState(() => Math.min(10, Math.max(1, Number(prefill.get("party")) || 2)));
+  const [time, setTime] = useState<string | null>(() => prefill.get("time"));
   const [seating, setSeating] = useState<CreateReservationPayload["seating"]>("any");
   const [table, setTable] = useState<{ id: string; name: string } | null>(null);
   // empty until the guest types, then the saved phone number is used

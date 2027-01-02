@@ -24,5 +24,11 @@ export type AssistantAnswer = {
   dishes: AssistantDish[];
   restaurants: AssistantRestaurant[];
   suggestions: string[];
-  availability: { restaurantSlug: string; date: string; partySize: number; times: string[] } | null;
+  availability: { restaurantSlug: string; date: string; partySize: number; times: string[]; time: string | null } | null;
+  cart: {
+    restaurantId: string;
+    restaurantSlug: string;
+    restaurantName: string;
+    lines: { itemId: string; name: string; image: string | null; unitPrice: number; quantity: number }[];
+  } | null;
 };

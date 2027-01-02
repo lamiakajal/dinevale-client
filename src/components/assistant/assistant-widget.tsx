@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useMutation } from "@tanstack/react-query";
 import { MessageCircle, Send, X } from "lucide-react";
+import { CartProposal } from "@/components/assistant/cart-proposal";
 import { ResultCard } from "@/components/assistant/result-card";
 import { Button } from "@/components/ui/button";
 import { askAssistant } from "@/lib/api/assistant";
@@ -15,6 +16,12 @@ import type { AssistantAnswer, ChatTurn } from "@/types/assistant";
 type Message = ChatTurn & { answer?: AssistantAnswer };
 
 const starters = ["Suggest something spicy", "Where can I book a table?", "How do I order for pickup?"];
+
+function bookingHref({ restaurantSlug, date, partySize, time }: NonNullable<AssistantAnswer["availability"]>) {
+  const query = new URLSearchParams({ date, party: String(partySize) });
+  if (time) query.set("time", time);
+  return `/restaurants/${restaurantSlug}?${query.toString()}`;
+}
 
 export function AssistantWidget() {
   const [open, setOpen] = useState(false);
@@ -104,11 +111,12 @@ export function AssistantWidget() {
                     <p className="text-muted-foreground">
                       {message.answer.availability.times.length > 0 ? message.answer.availability.times.join(", ") : "No free table that day."}
                     </p>
-                    <Link href={`/restaurants/${message.answer.availability.restaurantSlug}`} onClick={close} className="mt-1 inline-block font-medium text-primary underline">
-                      Open booking
+                    <Link href={bookingHref(message.answer.availability)} onClick={close} className="mt-1 inline-block font-medium text-primary underline">
+                      {message.answer.availability.time ? `Review booking at ${message.answer.availability.time}` : "Open booking"}
                     </Link>
                   </div>
                 )}
+                {message.answer?.cart && <CartProposal proposal={message.answer.cart} onOpen={close} />}
               </div>
             ))}
 
