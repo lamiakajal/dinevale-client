@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { FormField } from "@/components/auth/form-field";
+import { FloorPlan } from "@/components/reservations/floor-plan";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -38,6 +39,7 @@ export function BookingForm({ restaurant }: BookingFormProps) {
   const [partySize, setPartySize] = useState(2);
   const [time, setTime] = useState<string | null>(null);
   const [seating, setSeating] = useState<CreateReservationPayload["seating"]>("any");
+  const [table, setTable] = useState<{ id: string; name: string } | null>(null);
   // empty until the guest types, then the saved phone number is used
   const [phoneInput, setPhone] = useState<string | null>(null);
   const [notes, setNotes] = useState("");
@@ -61,6 +63,7 @@ export function BookingForm({ restaurant }: BookingFormProps) {
       // the free times may have changed while the form was open
       queryClient.invalidateQueries({ queryKey: ["availability"] });
       setTime(null);
+      setTable(null);
     },
   });
 
@@ -113,6 +116,7 @@ export function BookingForm({ restaurant }: BookingFormProps) {
       seating,
       phone: phone.trim(),
       notes: notes.trim() || undefined,
+      tableId: table?.id,
     });
   }
 
@@ -130,6 +134,7 @@ export function BookingForm({ restaurant }: BookingFormProps) {
               onChange={(event) => {
                 setDate(event.target.value);
                 setTime(null);
+                setTable(null);
               }}
             />
           </FormField>
@@ -140,6 +145,7 @@ export function BookingForm({ restaurant }: BookingFormProps) {
               onChange={(event) => {
                 setPartySize(Number(event.target.value));
                 setTime(null);
+                setTable(null);
               }}
             >
               {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
@@ -152,10 +158,10 @@ export function BookingForm({ restaurant }: BookingFormProps) {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="outline" size="sm" onClick={() => { setDate(isoDate(0)); setTime(null); }}>
+          <Button type="button" variant="outline" size="sm" onClick={() => { setDate(isoDate(0)); setTime(null); setTable(null); }}>
             Today
           </Button>
-          <Button type="button" variant="outline" size="sm" onClick={() => { setDate(isoDate(1)); setTime(null); }}>
+          <Button type="button" variant="outline" size="sm" onClick={() => { setDate(isoDate(1)); setTime(null); setTable(null); }}>
             Tomorrow
           </Button>
         </div>
@@ -188,7 +194,7 @@ export function BookingForm({ restaurant }: BookingFormProps) {
                     type="button"
                     disabled={!slot.available}
                     aria-pressed={time === slot.time}
-                    onClick={() => setTime(slot.time)}
+                    onClick={() => { setTime(slot.time); setTable(null); }}
                     className={cn(
                       "rounded-lg border px-2 py-2 text-sm font-medium transition-colors",
                       time === slot.time ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted",
@@ -207,17 +213,26 @@ export function BookingForm({ restaurant }: BookingFormProps) {
       )}
 
       {time && (
+        <div className="space-y-3 rounded-2xl border bg-card p-5">
+          <h3 className="text-lg font-bold">Pick your table</h3>
+          <FloorPlan slug={restaurant.slug} date={date} time={time} partySize={partySize} selected={table?.id ?? null} onSelect={setTable} />
+        </div>
+      )}
+
+      {time && (
         <div className="space-y-4 rounded-2xl border bg-card p-5">
           <h3 className="text-lg font-bold">Your details</h3>
           <div className="grid gap-4 sm:grid-cols-2">
-            <FormField label="Seating" htmlFor="booking-seating">
-              <Select id="booking-seating" value={seating} onChange={(event) => setSeating(event.target.value as typeof seating)}>
-                <option value="any">No preference</option>
-                <option value="indoor">Indoor</option>
-                <option value="outdoor">Outdoor</option>
-                <option value="bar">Bar</option>
-              </Select>
-            </FormField>
+            {!table && (
+              <FormField label="Seating" htmlFor="booking-seating">
+                <Select id="booking-seating" value={seating} onChange={(event) => setSeating(event.target.value as typeof seating)}>
+                  <option value="any">No preference</option>
+                  <option value="indoor">Indoor</option>
+                  <option value="outdoor">Outdoor</option>
+                  <option value="bar">Bar</option>
+                </Select>
+              </FormField>
+            )}
             <FormField label="Phone" htmlFor="booking-phone" error={phoneError}>
               <Input
                 id="booking-phone"
@@ -240,7 +255,7 @@ export function BookingForm({ restaurant }: BookingFormProps) {
           </FormField>
 
           <Button size="lg" className="w-full" disabled={book.isPending} onClick={submit}>
-            {book.isPending ? "Reserving..." : `Reserve for ${partySize} at ${time}`}
+            {book.isPending ? "Reserving..." : `Reserve ${table ? `table ${table.name}` : ""} for ${partySize} at ${time}`}
           </Button>
           <p className="text-center text-xs text-muted-foreground">
             Parties of 7 or more, and restaurants that confirm by hand, answer your request shortly. You can cancel online up to
