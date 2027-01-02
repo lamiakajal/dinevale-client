@@ -52,4 +52,5 @@ export type CreateReservationPayload = {
   seating: "any" | "indoor" | "outdoor" | "bar";
   phone: string;
   notes?: string;
+  tableId?: string;
 };

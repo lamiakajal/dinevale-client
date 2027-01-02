@@ -1,3 +1,4 @@
+import type { FloorTable } from "@/types/floor";
 import type { Paginated } from "@/types/api";
 import type { Availability, CreateReservationPayload, ReservationDto } from "@/types/reservation";
 import { authedFetch } from "./authed";
@@ -9,6 +10,11 @@ export function getAvailability(slug: string, date: string, partySize: number) {
   return apiFetch<Availability>(`/api/restaurants/${encodeURIComponent(slug)}/availability?${query.toString()}`, {
     cache: "no-store",
   });
+}
+
+export function getFloorPlan(slug: string, date: string, time: string, partySize: number) {
+  const query = new URLSearchParams({ date, time, partySize: String(partySize) });
+  return apiFetch<{ tables: FloorTable[] }>(`/api/restaurants/${encodeURIComponent(slug)}/floor?${query.toString()}`, { cache: "no-store" });
 }
 
 export function createReservation(payload: CreateReservationPayload) {
