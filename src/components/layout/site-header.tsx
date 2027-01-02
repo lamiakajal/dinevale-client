@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search, Sparkles, X } from "lucide-react";
+import { Menu, Sparkles, X } from "lucide-react";
 import { AuthMenu } from "@/components/auth/auth-menu";
 import { Logo } from "@/components/brand/logo";
 import { CartButton } from "@/components/cart/cart-button";
@@ -11,6 +11,7 @@ import { NotificationBell } from "@/components/notifications/notification-bell";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/lib/auth-client";
+import { QuickSearch } from "@/components/search/quick-search";
 import { openAssistant } from "@/lib/assistant-events";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -47,11 +48,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center justify-end gap-1 sm:gap-2">
-          <Button asChild variant="ghost" size="icon">
-            <Link href="/menu" aria-label="Search the menu">
-              <Search />
-            </Link>
-          </Button>
+          <QuickSearch />
           <ThemeToggle />
           <NotificationBell />
           <CartButton />
