@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -117,7 +118,9 @@ export async function RestaurantPageContent({ params, searchParams }: Restaurant
 
       <div className="mt-8">
         {tab === "dine-in" ? (
-          <BookingForm restaurant={{ id: restaurant.id, slug: restaurant.slug, name: restaurant.name }} />
+          <Suspense fallback={<div aria-busy="true" className="h-64 animate-pulse rounded-2xl bg-muted" />}>
+            <BookingForm restaurant={{ id: restaurant.id, slug: restaurant.slug, name: restaurant.name }} />
+          </Suspense>
         ) : menu.length === 0 ? (
           <EmptyState title="The menu is on its way" text="This restaurant has not published any dishes yet." />
         ) : (
