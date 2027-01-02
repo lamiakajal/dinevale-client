@@ -42,7 +42,7 @@ export function MarqueeRibbons() {
             ))}
           </Track>
         </div>
-        <div className="-mx-4 -mt-3 rotate-1 bg-[#f59e0b] py-2.5 text-[#140a12]">
+        <div className="-mx-4 mt-3 -rotate-1 bg-[#f59e0b] py-2.5 text-[#140a12]">
           <Track reverse>
             {[...notes, ...notes].map((note, i) => (
               <li key={i} className="flex items-center gap-5 pr-5 text-sm font-semibold uppercase tracking-[0.12em]">
