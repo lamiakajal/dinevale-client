@@ -6,6 +6,7 @@ import { EditorialHero } from "@/components/home/editorial-hero";
 import { FeaturedSection } from "@/components/home/featured-section";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { KitchensGallery } from "@/components/home/kitchens-gallery";
+import { MarqueeRibbons } from "@/components/home/marquee-ribbons";
 import { PartnerCta } from "@/components/home/partner-cta";
 import { PromoBanners } from "@/components/home/promo-banners";
 import { TopRestaurantsSection } from "@/components/home/top-restaurants-section";
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <>
       <EditorialHero />
+      <MarqueeRibbons />
       <TrustStrip />
       <Suspense fallback={<SectionSkeleton />}>
         <CategoriesSection />
