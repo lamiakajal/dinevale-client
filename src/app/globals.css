@@ -165,3 +165,44 @@
     transform: rotate(360deg);
   }
 }
+
+/* a band of colour travels through the highlighted headline words */
+.text-shimmer {
+  background: linear-gradient(90deg, var(--secondary), var(--primary), var(--secondary)) 0 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-shimmer {
+    animation: text-shimmer 6s linear infinite;
+  }
+
+  .word-in {
+    animation: word-in 0.45s ease-out;
+  }
+
+  .plate-in {
+    animation: plate-in 0.8s ease-out;
+  }
+}
+
+@keyframes text-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: scale(1.25) rotate(-20deg);
+  }
+}
