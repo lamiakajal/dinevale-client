@@ -130,3 +130,26 @@
     transform: translateY(0.5rem);
   }
 }
+
+/* looping motion, switched off for visitors who ask for less of it */
+@media (prefers-reduced-motion: no-preference) {
+  .loop-float {
+    animation: loop-float 5s ease-in-out infinite;
+  }
+
+  .loop-zoom {
+    animation: loop-zoom 18s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes loop-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes loop-zoom {
+  to {
+    transform: scale(1.1);
+  }
+}
